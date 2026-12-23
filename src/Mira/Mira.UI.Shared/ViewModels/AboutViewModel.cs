@@ -9,7 +9,7 @@ namespace Mira.UI.Shared.ViewModels
         [RelayCommand]
         private void OpenWebsite()
         {
-            LinkUtil.OpenBrowser("https://github.com/lowdevco-core/Mirawall");
+            LinkUtil.OpenBrowser("https://github.com/lowdevco/Mirawall");
         }
     }
 }

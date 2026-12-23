@@ -29,8 +29,8 @@ namespace Mira.UI.WinUI.Views.Pages
             this.InitializeComponent();
         }
 
-        private void SoureCodeCard_Click(object sender, RoutedEventArgs e) => LinkUtil.OpenBrowser("https://github.com/lowdevco-core/Mirawall");
+        private void SoureCodeCard_Click(object sender, RoutedEventArgs e) => LinkUtil.OpenBrowser("https://github.com/lowdevco/Mirawall");
 
-        private void ReportBugCard_Click(object sender, RoutedEventArgs e) => LinkUtil.OpenBrowser("https://github.com/lowdevco-core/Mirawall/issues");
+        private void ReportBugCard_Click(object sender, RoutedEventArgs e) => LinkUtil.OpenBrowser("https://github.com/lowdevco/Mirawall/issues");
     }
 }

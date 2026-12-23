@@ -4,7 +4,7 @@
 #define MyAppName "Mirawall"
 #define MyAppVersion "2.0.7.2"
 #define MyAppPublisher "lowdevco"
-#define MyAppURL "https://github.com/lowdevco-core/Mirawall"
+#define MyAppURL "https://github.com/lowdevco/Mirawall"
 #define MyAppExeName "Mirawall.exe"
 
 [CustomMessages]

@@ -7,9 +7,9 @@
 Use any video as your Windows desktop wallpaper.<br>
 Free, open source, runs entirely on your PC.
 
-[**Download**](https://github.com/lowdevco-core/Mirawall/releases/latest) ·
+[**Download**](https://github.com/lowdevco/Mirawall/releases/latest) ·
 [Install](#install) ·
-[Report a bug](https://github.com/lowdevco-core/Mirawall/issues)
+[Report a bug](https://github.com/lowdevco/Mirawall/issues)
 
 </div>
 
@@ -32,7 +32,7 @@ Free, open source, runs entirely on your PC.
 
 <br>
 
-1. Get `mirawall_installer.exe` from [Releases](https://github.com/lowdevco-core/Mirawall/releases/latest).
+1. Get `mirawall_installer.exe` from [Releases](https://github.com/lowdevco/Mirawall/releases/latest).
 2. Run it.
 
 > **Note:** The installer isn't signed, so Windows may show a "Windows protected your PC" screen. Click **More info**, then **Run anyway**.
@@ -81,7 +81,7 @@ Add the other two by hand:
 Close Mirawall if it's running, then:
 
 ```powershell
-git clone https://github.com/lowdevco-core/Mirawall
+git clone https://github.com/lowdevco/Mirawall
 cd Mirawall
 powershell -ExecutionPolicy Bypass -File build.ps1 -Tools C:\MirawallTools
 ```

@@ -24,8 +24,8 @@
                     Margin="0,0,0,10"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Center"
-                    NavigateUri="https://github.com/lowdevco-core/Mirawall"
-                    ToolTipService.ToolTip="https://github.com/lowdevco-core/Mirawall">
+                    NavigateUri="https://github.com/lowdevco/Mirawall"
+                    ToolTipService.ToolTip="https://github.com/lowdevco/Mirawall">
                     <Image Source="ms-appx:///Assets/StoreLogo.scale-400.png" />
                 </HyperlinkButton>
 
@@ -37,7 +37,7 @@
                     TextWrapping="Wrap" />
 
                 <StackPanel Margin="0,5,5,0">
-                    <HyperlinkButton x:Uid="AttributionLink" NavigateUri="https://github.com/lowdevco-core/Mirawall/blob/main/THIRD-PARTY-NOTICES.md" />
+                    <HyperlinkButton x:Uid="AttributionLink" NavigateUri="https://github.com/lowdevco/Mirawall/blob/main/THIRD-PARTY-NOTICES.md" />
                     <HyperlinkButton x:Uid="LicenseLink" NavigateUri="https://www.gnu.org/licenses/gpl-3.0.html" />
                 </StackPanel>
             </StackPanel>

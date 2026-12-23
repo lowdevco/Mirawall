@@ -11,7 +11,7 @@
     <Company>lowdevco</Company>
     <Copyright>Mirawall © 2026 lowdevco. Based on Lively Wallpaper by rocksdanister and contributors. Modified December 2026. Licensed under GPL-3.0.</Copyright>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <AssemblyVersion>2.2.1.5</AssemblyVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <Platforms>AnyCPU;x64</Platforms>
     <!-- .NET 9 Win10 issue, ref: https://github.com/rocksdanister/lively/issues/3028 -->
     <CETCompat>false</CETCompat>

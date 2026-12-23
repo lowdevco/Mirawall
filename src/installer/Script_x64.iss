@@ -3,9 +3,10 @@
 
 #define MyAppName "Mirawall"
 #define MyAppPublisher "lowdevco"
-#define MyAppURL "https://github.com/lowdevco-core/Mirawall"
+#define MyAppURL "https://github.com/lowdevco/Mirawall"
 #define MyAppExeName "Mirawall.exe"
-#define MyAppVersion GetVersionNumbersString("Release\Mirawall.exe")
+#define FullVersion GetVersionNumbersString("Release\Mirawall.exe")
+#define MyAppVersion Copy(FullVersion, 1, RPos(".", FullVersion) - 1)
 
 [CustomMessages]
 DeleteEverythigMsgBox=Do you want to delete data folder?

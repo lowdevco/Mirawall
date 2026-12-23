@@ -46,7 +46,7 @@ namespace Mira.ViewModels
         [RelayCommand]
         private void OpenHelp()
         {
-            LinkUtil.OpenBrowser("https://github.com/lowdevco-core/Mirawall/issues");
+            LinkUtil.OpenBrowser("https://github.com/lowdevco/Mirawall/issues");
         }
 
         [RelayCommand]

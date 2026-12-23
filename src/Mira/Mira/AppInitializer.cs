@@ -1,29 +1,23 @@
 ﻿using Mira.Common;
 using Mira.Common.Extensions;
-using Mira.Common.Factories;
 using Mira.Common.Helpers.Archive;
 using Mira.Common.Helpers.Files;
 using Mira.Common.Services;
 using Mira.Models;
-using Mira.Models.Enums;
 using Mira.Views;
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 
 namespace Mira
 {
     public class AppInitializer
     {
         private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
-        private readonly IWallpaperLibraryFactory wallpaperLibraryFactory;
         private readonly IUserSettingsService userSettings;
 
-        public AppInitializer(IUserSettingsService userSettings, IWallpaperLibraryFactory wallpaperLibraryFactory)
+        public AppInitializer(IUserSettingsService userSettings)
         {
             this.userSettings = userSettings;
-            this.wallpaperLibraryFactory = wallpaperLibraryFactory;
         }
 
         public void Run()
@@ -90,7 +84,6 @@ namespace Mira
 
                 InstallWallpaperBundles();
                 SetupWallpaperDefaults();
-                MigrateFromOlderVersions();
 
                 spl?.Close();
             }
@@ -128,71 +121,6 @@ namespace Mira
                     File.Copy(livelyPropertyLocPath, Path.Combine(Constants.CommonPaths.TempVideoDir, WallpaperFormat.PropertiesLocalization), true);
             }
             catch { /* Nothing to do */ }
-        }
-
-        private void MigrateFromOlderVersions()
-        {
-            if (!userSettings.Settings.IsUpdated || string.IsNullOrWhiteSpace(userSettings.Settings.AppPreviousVersion))
-                return;
-
-            var fromVersion = new Version(userSettings.Settings.AppPreviousVersion);
-
-            if (fromVersion < new Version(2, 1, 0, 0))
-            {
-                // Mpv property file changed in v2.1, delete user data.
-                var dir = new List<string>();
-                string[] folderPaths = {
-                        Path.Combine(userSettings.Settings.WallpaperDir, Constants.CommonPartialPaths.WallpaperInstallDir),
-                        Path.Combine(userSettings.Settings.WallpaperDir, Constants.CommonPartialPaths.WallpaperInstallTempDir)
-                    };
-                for (int i = 0; i < folderPaths.Count(); i++)
-                {
-                    try
-                    {
-                        dir.AddRange(Directory.GetDirectories(folderPaths[i], "*", SearchOption.TopDirectoryOnly));
-                    }
-                    catch { /* TODO */ }
-                }
-
-                for (int i = 0; i < dir.Count; i++)
-                {
-                    try
-                    {
-                        var metadata = wallpaperLibraryFactory.GetMetadata(dir[i]);
-                        if (metadata.Type.IsMediaWallpaper())
-                        {
-                            var dataFolder = Path.Combine(userSettings.Settings.WallpaperDir, Constants.CommonPartialPaths.WallpaperSettingsDir);
-                            var wallpaperDataFolder = Path.Combine(dataFolder, new DirectoryInfo(dir[i]).Name);
-                            if (Directory.Exists(wallpaperDataFolder))
-                                Directory.Delete(wallpaperDataFolder, true);
-                        }
-                    }
-                    catch { }
-                }
-            }
-
-            if (fromVersion < new Version(2, 2, 0, 0))
-            {
-                // Reset webplayer settings.
-                userSettings.Settings.WebBrowser = Constants.AppDefaults.WebBrowser;
-                userSettings.Settings.CefDiskCache = false;
-                // New pause algorithm, lets reset.
-                userSettings.Settings.ProcessMonitorAlgorithm = ProcessMonitorAlgorithm.grid;
-                userSettings.Settings.AppFocusPause = AppRules.ignore;
-                userSettings.Settings.AppFullscreenPause = AppRules.pause;
-                userSettings.Settings.DisplayPauseSettings = DisplayPause.perdisplay;
-                userSettings.AppRules.Clear();
-                // Apply changes
-                userSettings.Save<SettingsModel>();
-                userSettings.Save<List<ApplicationRulesModel>>();
-            }
-
-            if (fromVersion < new Version(2, 2, 1, 5))
-            {
-                // Reset this re-added setting which was previously available to the user.
-                userSettings.Settings.ScreensaverIdleDelay = ScreensaverIdleTime.none;
-                userSettings.Save<SettingsModel>();
-            }
         }
 
         private static void CreateWallpaperDir(string baseDirectory)
