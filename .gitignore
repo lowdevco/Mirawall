@@ -1,0 +1,47 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+/src/installer/Output/
+*.pdb
+*.binlog
+*.log
+
+# Editors and per-user settings
+.vs/
+.vscode/
+.idea/
+.claude/
+*.user
+*.suo
+*.userprefs
+*.DotSettings.user
+**/Properties/launchSettings.json
+
+# Secrets and signing keys: never upload these
+.env
+.env.*
+*.pfx
+*.p12
+*.snk
+*.key
+*.pem
+*.publishsettings
+
+# Packages, tools and generated installers
+packages/
+*.nupkg
+*.msix
+*.msixbundle
+*.appx
+/src/Mira/Mira/Plugins/
+
+# Windows and temporary files
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.tmp
+*.bak
+*~
+__pycache__/

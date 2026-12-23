@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Mirawall">
+  <rect width="100" height="100" rx="22" fill="#14162E"/>
+  <g fill="none" stroke-width="10" stroke-linejoin="round">
+    <path d="M24 47V22L50 42L76 22V47" stroke="#FFFFFF"/>
+    <path d="M24 53V78L50 58L76 78V53" stroke="#7C6CFF"/>
+  </g>
+</svg>
